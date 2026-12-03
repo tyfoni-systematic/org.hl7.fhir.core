@@ -110,7 +110,7 @@ public class StructureDefinitionValidator extends BaseValidator {
       String last = url;
       StructureDefinition sd = context.fetchResource(StructureDefinition.class, base, IWorkerContext.VersionResolutionRules.defaultRule());
       while (sd != null) {
-        if (url.equals(sd.getUrl())) {
+        if (url != null && url.equals(sd.getUrl())) {
           ok = false;
           rule(errors, "2026-01-26", IssueType.UNKNOWN, stack, false, I18nConstants.SD_CIRCULAR_DEFINITION, url, last);
           break;
